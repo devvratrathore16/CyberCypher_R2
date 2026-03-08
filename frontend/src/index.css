@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 190 100% 90%;
+
+    --card: 215 50% 6%;
+    --card-foreground: 190 100% 90%;
+
+    --popover: 215 50% 6%;
+    --popover-foreground: 190 100% 90%;
+
+    --primary: 187 92% 53%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 215 40% 12%;
+    --secondary-foreground: 190 80% 80%;
+
+    --muted: 215 30% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 187 92% 53%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 187 40% 18%;
+    --input: 215 40% 15%;
+    --ring: 187 92% 53%;
+
+    --radius: 0.5rem;
+
+    --neon-cyan: 187 92% 53%;
+    --neon-cyan-glow: 0 0 20px hsl(187 92% 53% / 0.5), 0 0 40px hsl(187 92% 53% / 0.2);
+    --neon-red: 0 84% 60%;
+    --neon-red-glow: 0 0 20px hsl(0 84% 60% / 0.5), 0 0 40px hsl(0 84% 60% / 0.2);
+    --glass-bg: hsl(215 50% 6% / 0.7);
+    --glass-border: hsl(187 92% 53% / 0.15);
+    --glass-shadow: 0 8px 32px hsl(0 0% 0% / 0.4);
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 215 50% 6%;
+    --sidebar-foreground: 190 100% 90%;
+    --sidebar-primary: 187 92% 53%;
+    --sidebar-primary-foreground: 222 47% 4%;
+    --sidebar-accent: 215 40% 12%;
+    --sidebar-accent-foreground: 190 80% 80%;
+    --sidebar-border: 187 40% 18%;
+    --sidebar-ring: 187 92% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .neon-text {
+    color: hsl(var(--primary));
+    text-shadow: var(--neon-cyan-glow);
+  }
+
+  .neon-border {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: inset 0 0 12px hsl(var(--primary) / 0.05), var(--neon-cyan-glow);
+  }
+
+  .neon-red-text {
+    color: hsl(var(--destructive));
+    text-shadow: var(--neon-red-glow);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .hud-scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(187 92% 53% / 0.03) 2px,
+      hsl(187 92% 53% / 0.03) 4px
+    );
+  }
+
+  .stat-card {
+    @apply glass-panel rounded-lg p-4 relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes typing-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .typing-cursor::after {
+    content: '█';
+    animation: typing-cursor 1s step-end infinite;
+    color: hsl(var(--primary));
+  }
+}
